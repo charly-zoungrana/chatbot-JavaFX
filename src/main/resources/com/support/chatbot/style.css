@@ -1,0 +1,108 @@
+.root {
+    -fx-font-family: 'Segoe UI', Arial, sans-serif;
+    -fx-background-color: #f5f5f5;
+}
+
+.chat-container {
+    -fx-padding: 20;
+    -fx-spacing: 10;
+}
+
+.chat-area {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.1), 10, 0, 0, 0);
+}
+
+.chat-message {
+    -fx-padding: 10 15;
+    -fx-background-radius: 15;
+    -fx-max-width: 400px;
+    -fx-wrap-text: true;
+    -fx-text-fill: black;
+    -fx-font-size: 14px;
+}
+
+.user-message {
+    -fx-background-color: #0078d4;
+    -fx-text-fill: white;
+    -fx-alignment: center-right;
+    -fx-background-radius: 15 15 0 15;
+}
+
+.bot-message {
+    -fx-background-color: #e5e5ea;
+    -fx-text-fill: black;
+    -fx-alignment: center-left;
+    -fx-background-radius: 15 15 15 0;
+}
+
+.input-container {
+    -fx-spacing: 10;
+}
+
+.text-field {
+    -fx-pref-height: 40;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-width: 1;
+    -fx-border-color: #ddd;
+    -fx-padding: 0 15;
+}
+
+.button {
+    -fx-background-color: #0078d4;
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-padding: 10 20;
+}
+
+.button:hover {
+    -fx-background-color: #106ebe;
+}
+
+.feedback-container {
+    -fx-spacing: 10;
+    -fx-alignment: center-right;
+    -fx-padding: 5 0;
+}
+
+.sidebar {
+    -fx-background-color: #f0f0f0;
+    -fx-padding: 15;
+    -fx-spacing: 15;
+}
+
+.keyword-combo {
+    -fx-pref-width: 200;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-hbar-policy: never;
+    -fx-vbar-policy: as-needed;
+    -fx-pannable: true;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.chat-messages {
+    -fx-spacing: 10;
+    -fx-padding: 10;
+}
+
+.scroll-pane .scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb {
+    -fx-background-color: #d3d3d3;
+    -fx-background-radius: 5;
+}

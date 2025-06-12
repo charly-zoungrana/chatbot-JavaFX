@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.support.chatbot.controllers.ChatBotController"
+            stylesheets="@chatbot.css"
+            styleClass="root">
+
+    <left>
+        <VBox styleClass="sidebar" prefWidth="250">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            
+            <Button text="Nouvelle conversation" onAction="#startNewConversation" styleClass="new-conversation-btn"/>
+            
+            <Separator/>
+            
+            <Label text="Historique" styleClass="history-label"/>
+            
+            <ScrollPane fitToWidth="true" styleClass="history-scroll" VBox.vgrow="ALWAYS">
+                <VBox fx:id="historyContainer" spacing="5"/>
+            </ScrollPane>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox styleClass="chat-container" VBox.vgrow="ALWAYS">
+            <VBox styleClass="chat-area" VBox.vgrow="ALWAYS">
+                <ScrollPane fx:id="scrollPane" fitToWidth="true" styleClass="chat-scroll" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="chatContainer" styleClass="chat-messages" spacing="10" fillWidth="true">
+                        <padding>
+                            <Insets top="10" right="10" bottom="10" left="10"/>
+                        </padding>
+                    </VBox>
+                </ScrollPane>
+            </VBox>
+
+            <VBox fx:id="feedbackContainer" styleClass="feedback-container" spacing="5" visible="false"/>
+
+            <VBox styleClass="input-container" spacing="10">
+                <TextArea fx:id="messageInput" 
+                         promptText="Tapez votre message ici..." 
+                         VBox.vgrow="ALWAYS"
+                         wrapText="true"
+                         prefRowCount="3"
+                         maxHeight="120"
+                         onKeyPressed="#handleKeyPress"/>
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button fx:id="sendButton" 
+                            text="Envoyer" 
+                            onAction="#sendMessage"
+                            styleClass="send-button"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
